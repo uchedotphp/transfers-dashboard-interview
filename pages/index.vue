@@ -13,7 +13,7 @@
 		<TransfersStatusCards :status-cards="statusCards" :status-counts="statusCounts" />
 
 		<section class="table-wrap card">
-			<TransfersTable :rows="paginatedTransfers" @select="openDetails" />
+			<TransfersTable :sort-direction="sortDirection" :sort-field="sortField" :rows="paginatedTransfers" @select="openDetails" @sort="toggleSort" />
 
 			<TransfersPagination
 				:current-page="currentPage"
@@ -47,10 +47,13 @@ const {
 	searchTerm,
 	selectedStatus,
 	selectedTransfer,
+	sortDirection,
+	sortField,
 	statusCards,
 	statusCounts,
 	statusOptions,
 	totalPages,
+	toggleSort
 } = useTransfersDashboard(transfersJson as TransferApiRow[]);
 </script>
 

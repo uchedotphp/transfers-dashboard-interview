@@ -5,10 +5,34 @@
 				<th>Transaction</th>
 				<th>Parties</th>
 				<th>Corridor</th>
-				<th>Amount</th>
+				<th
+				@click="emit('sort', 'sourceAmount')"
+				@keydown.enter="emit('sort', 'sourceAmount')"
+				
+				>Amount
+				<span v-if="sortField === 'sourceAmount'">
+					{{ sortDirection === 'asc' ? '↑' : '↓' }}
+				</span>
+			</th>
 				<th>Status</th>
-				<th>Risk</th>
-				<th>Created</th>
+				<th
+				@click="emit('sort', 'riskScore')"
+				@keydown.enter="emit('sort', 'riskScore')"
+				
+				>Risk
+				<span v-if="sortField === 'riskScore'">
+					{{ sortDirection === 'asc' ? '↑' : '↓' }}
+				</span>
+			</th>
+			<th
+			@click="emit('sort', 'createdAt')"
+			@keydown.enter="emit('sort', 'createdAt')"
+			
+			>Created
+			<span v-if="sortField === 'createdAt'">
+					{{ sortDirection === 'asc' ? '↑' : '↓' }}
+				</span>
+			</th>
 			</tr>
 		</thead>
 		<tbody v-if="rows.length">
@@ -43,14 +67,17 @@
 </template>
 
 <script setup lang="ts">
-import type { Transfer } from '~/types/transfer';
+import type { Transfer, SortField, SortDirection } from '~/types/transfer';
 
 defineProps<{
 	rows: Transfer[];
+	sortField: SortField;
+	sortDirection: SortDirection;
 }>();
 
 const emit = defineEmits<{
 	select: [transfer: Transfer];
+	sort: [field: SortField];
 }>();
 
 const formatMoney = (value: number, currency: string) => {

@@ -2,6 +2,9 @@ export type TransferStatus = 'pending' | 'processing' | 'completed' | 'failed' |
 
 export type TransferStatusFilter = 'all' | TransferStatus;
 
+export type SortField = 'createdAt' | 'sourceAmount' | 'riskScore';
+export type SortDirection = 'asc' | 'desc';
+
 export interface TransferApiRow {
 	id: number;
 	transaction_id: string;
